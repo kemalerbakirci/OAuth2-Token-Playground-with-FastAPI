@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OAuth2 Token Playground</title>
+    <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+        <div class="container">
+        <header>
+            <h1>🔐 OAuth2 Token Playground</h1>
+            <p class="subtitle">Educational FastAPI project demonstrating OAuth2 JWT authentication with scope-based authorization</p>
+            
+            <!-- Educational Information Section -->
+            <div class="educational-info">
+                <h2>📚 What is OAuth2 & JWT?</h2>
+                <div class="info-grid">
+                    <div class="info-card">
+                        <h3>🔑 OAuth2</h3>
+                        <p><strong>OAuth2</strong> is an authorization framework that enables applications to obtain limited access to user accounts. It works by delegating user authentication to the service that hosts the user account.</p>
+                        <ul>
+                            <li><strong>Authorization:</strong> Controls what you can do</li>
+                            <li><strong>Scopes:</strong> Define specific permissions</li>
+                            <li><strong>Tokens:</strong> Prove your authorization</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="info-card">
+                        <h3>🎫 JWT (JSON Web Tokens)</h3>
+                        <p><strong>JWT</strong> is a compact, URL-safe means of representing claims between two parties. JWTs are self-contained and include all necessary information.</p>
+                        <ul>
+                            <li><strong>Header:</strong> Token type and signing algorithm</li>
+                            <li><strong>Payload:</strong> Claims and data</li>
+                            <li><strong>Signature:</strong> Verifies token integrity</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="info-card">
+                        <h3>🎯 Scopes</h3>
+                        <p><strong>Scopes</strong> limit an application's access to a user's account. They define what resources and actions the token can access.</p>
+                        <ul>
+                            <li><strong>read:data</strong> - Read sensor data and logs</li>
+                            <li><strong>write:ingest</strong> - Submit new data</li>
+                            <li><strong>delete:logs</strong> - Delete log files</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="how-to-use">
+                    <h3>🚀 How to Use This Playground</h3>
+                    <ol>
+                        <li><strong>Generate a Token:</strong> Select a user, choose scopes, and get your JWT token</li>
+                        <li><strong>Test Endpoints:</strong> Use your token to access different API endpoints</li>
+                        <li><strong>Observe Security:</strong> Try accessing endpoints without proper scopes</li>
+                        <li><strong>Learn:</strong> Examine responses to understand OAuth2 flow</li>
+                    </ol>
+                </div>
+                
+                <div class="user-roles">
+                    <h3>👥 Available User Roles</h3>
+                    <div class="roles-grid">
+                        <div class="role-card admin">
+                            <h4>🔧 Admin</h4>
+                            <p><strong>Username:</strong> admin<br><strong>Password:</strong> secret</p>
+                            <p><strong>Capabilities:</strong> Full access to all scopes and operations</p>
+                        </div>
+                        <div class="role-card viewer">
+                            <h4>👁️ Viewer</h4>
+                            <p><strong>Username:</strong> viewer<br><strong>Password:</strong> password</p>
+                            <p><strong>Capabilities:</strong> Read-only access to data</p>
+                        </div>
+                        <div class="role-card writer">
+                            <h4>✍️ Writer</h4>
+                            <p><strong>Username:</strong> writer<br><strong>Password:</strong> write123</p>
+                            <p><strong>Capabilities:</strong> Read and write data, no delete permissions</p>
+                        </div>
+                        <div class="role-card operator">
+                            <h4>⚙️ Operator</h4>
+                            <p><strong>Username:</strong> operator<br><strong>Password:</strong> operate456</p>
+                            <p><strong>Capabilities:</strong> Write and delete operations, no read access</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="security-tips">
+                    <h3>🔒 Security Best Practices</h3>
+                    <div class="tips-grid">
+                        <div class="tip-card">
+                            <h4>🕒 Token Expiration</h4>
+                            <p>Tokens should have short lifespans. This playground uses 15-minute defaults to minimize exposure if compromised.</p>
+                        </div>
+                        <div class="tip-card">
+                            <h4>🔐 Secure Storage</h4>
+                            <p>In production, store tokens securely (httpOnly cookies, secure storage) and never in localStorage for sensitive applications.</p>
+                        </div>
+                        <div class="tip-card">
+                            <h4>🎯 Principle of Least Privilege</h4>
+                            <p>Request only the scopes your application needs. Users should grant minimal necessary permissions.</p>
+                        </div>
+                        <div class="tip-card">
+                            <h4>🔄 Token Refresh</h4>
+                            <p>Implement refresh tokens for longer sessions. This allows re-authentication without user interaction.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="api-endpoints">
+                    <h3>🌐 Available API Endpoints</h3>
+                    <div class="endpoints-grid">
+                        <div class="endpoint-info">
+                            <div class="method get">GET</div>
+                            <div class="path">/read</div>
+                            <div class="scope-req">Requires: read:data</div>
+                            <p>Retrieve sensor data and readings</p>
+                        </div>
+                        <div class="endpoint-info">
+                            <div class="method post">POST</div>
+                            <div class="path">/ingest</div>
+                            <div class="scope-req">Requires: write:ingest</div>
+                            <p>Submit new data for processing</p>
+                        </div>
+                        <div class="endpoint-info">
+                            <div class="method delete">DELETE</div>
+                            <div class="path">/delete</div>
+                            <div class="scope-req">Requires: delete:logs</div>
+                            <p>Delete log files and records</p>
+                        </div>
+                        <div class="endpoint-info">
+                            <div class="method get">GET</div>
+                            <div class="path">/protected-info</div>
+                            <div class="scope-req">Requires: any valid token</div>
+                            <p>Access general protected information</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <div class="playground-layout">
+            <!-- Token Generation Section -->
+            <section class="token-section">
+                <h2>Generate Access Token</h2>
+                
+                <form id="tokenForm" class="token-form">
+                    <div class="form-group">
+                        <label for="username">Username:</label>
+                        <input type="text" id="username" name="username" required>
+                        <small>Try: admin, viewer, writer, or operator</small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="password">Password:</label>
+                        <input type="password" id="password" name="password" required>
+                        <small>admin: "secret", others: "password"</small>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Select Scopes:</label>
+                        <div class="scopes-container">
+                            <div class="scope-item">
+                                <input type="checkbox" id="scope-read" name="scopes" value="read:data">
+                                <label for="scope-read">read:data <span class="scope-desc">- Read access to data</span></label>
+                            </div>
+                            <div class="scope-item">
+                                <input type="checkbox" id="scope-write" name="scopes" value="write:ingest">
+                                <label for="scope-write">write:ingest <span class="scope-desc">- Write access to ingestion</span></label>
+                            </div>
+                            <div class="scope-item">
+                                <input type="checkbox" id="scope-delete" name="scopes" value="delete:logs">
+                                <label for="scope-delete">delete:logs <span class="scope-desc">- Permission to delete logs</span></label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="ttl">Token TTL (minutes):</label>
+                        <input type="number" id="ttl" name="ttl" min="1" max="1440" value="15">
+                        <small>Default: 15 minutes, Max: 24 hours</small>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary">Get Token</button>
+                </form>
+
+                <div id="tokenResponse" class="response-section">
+                    <h3>Token Response</h3>
+                    <div id="tokenDisplay" class="token-display">
+                        <p class="placeholder">Your JWT token will appear here...</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Endpoint Testing Section -->
+            <section class="endpoints-section">
+                <h2>Test Protected Endpoints</h2>
+                
+                <div class="endpoint-tests">
+                    <div class="endpoint-group">
+                        <button id="testRead" class="btn btn-endpoint" data-endpoint="/read" data-method="GET" data-scope="read:data">
+                            📖 Test /read
+                            <span class="required-scope">Requires: read:data</span>
+                        </button>
+                    </div>
+
+                    <div class="endpoint-group">
+                        <button id="testIngest" class="btn btn-endpoint" data-endpoint="/ingest" data-method="POST" data-scope="write:ingest">
+                            📝 Test /ingest
+                            <span class="required-scope">Requires: write:ingest</span>
+                        </button>
+                    </div>
+
+                    <div class="endpoint-group">
+                        <button id="testDelete" class="btn btn-endpoint" data-endpoint="/delete" data-method="DELETE" data-scope="delete:logs">
+                            🗑️ Test /delete
+                            <span class="required-scope">Requires: delete:logs</span>
+                        </button>
+                    </div>
+
+                    <div class="endpoint-group">
+                        <button id="testProtected" class="btn btn-endpoint" data-endpoint="/protected-info" data-method="GET" data-scope="any">
+                            🛡️ Test /protected-info
+                            <span class="required-scope">Requires: valid token</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div id="endpointResponse" class="response-section">
+                    <h3>Endpoint Response</h3>
+                    <div id="endpointDisplay" class="endpoint-display">
+                        <p class="placeholder">Endpoint responses will appear here...</p>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Demo Users Information -->
+        <section class="info-section">
+            <h2>Demo Users & Scopes</h2>
+            <div class="demo-users">
+                <div class="user-card">
+                    <h4>admin</h4>
+                    <p>Password: secret</p>
+                    <p>Scopes: All (read:data, write:ingest, delete:logs)</p>
+                </div>
+                <div class="user-card">
+                    <h4>viewer</h4>
+                    <p>Password: password</p>
+                    <p>Scopes: read:data only</p>
+                </div>
+                <div class="user-card">
+                    <h4>writer</h4>
+                    <p>Password: password</p>
+                    <p>Scopes: read:data, write:ingest</p>
+                </div>
+                <div class="user-card">
+                    <h4>operator</h4>
+                    <p>Password: password</p>
+                    <p>Scopes: write:ingest, delete:logs</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Learning Notes -->
+        <section class="learning-section">
+            <h2>Learning Notes</h2>
+            <div class="learning-content">
+                <h3>🎯 What you'll learn:</h3>
+                <ul>
+                    <li><strong>OAuth2 Flow:</strong> How clients authenticate and receive tokens</li>
+                    <li><strong>JWT Structure:</strong> Understanding token claims and metadata</li>
+                    <li><strong>Scope Authorization:</strong> Fine-grained permission control</li>
+                    <li><strong>Token Lifecycle:</strong> Generation, validation, and expiration</li>
+                    <li><strong>API Security:</strong> Protecting endpoints with Bearer tokens</li>
+                </ul>
+
+                <h3>🔍 Try these experiments:</h3>
+                <ul>
+                    <li>Login as different users and see how scope permissions work</li>
+                    <li>Try accessing endpoints without the required scope</li>
+                    <li>Generate tokens with different TTL values</li>
+                    <li>Wait for a token to expire and test expired token behavior</li>
+                    <li>Examine the JWT token structure in the browser developer tools</li>
+                </ul>
+            </div>
+        </section>
+
+        <footer>
+            <p>OAuth2 Token Playground - Educational FastAPI Project</p>
+            <p>
+                <a href="/docs" target="_blank">API Documentation</a> | 
+                <a href="/redoc" target="_blank">ReDoc</a> |
+                <a href="https://github.com" target="_blank">Source Code</a>
+            </p>
+        </footer>
+    </div>
+
+    <script src="/static/playground.js"></script>
+</body>
+</html>
